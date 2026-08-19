@@ -1,0 +1,96 @@
+{
+  "nav": {
+    "labLinkUrl": "https://YOUR-LAB-DOMAIN",
+    "labLinkLabel": "Sant Lab →"
+  },
+  "hero": {
+    "eyebrow": "Visiting Assistant Professor · College of the Holy Cross",
+    "name": "Harshada Sant, PhD",
+    "role": "Neuroscience · Biology · Teaching & Public Engagement",
+    "hook": "I'm fascinated by the diversity of animals and their nervous systems. Throughout my academic career I've studied two of the animal kingdom's most diverse phyla — Mollusca and Insecta — and I'm now asking why some animals can regenerate their brains while others cannot, and whether the mechanisms of regeneration differ from those of normal development, with a focus on how glial cells change across both processes. I spend just as much energy getting that curiosity into a classroom, a community event, or a stage as I do in the lab.",
+    "photo": "images/harshada-sant.jpg",
+    "links": [
+      { "label": "Google Scholar", "url": "https://scholar.google.com/citations?hl=en&user=kKRr1KkAAAAJ" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/harshadasant/" },
+      { "label": "hsant@holycross.edu", "url": "mailto:hsant@holycross.edu" }
+    ]
+  },
+  "background": [
+    {
+      "year": "2025–present",
+      "role": "Visiting Assistant Professor",
+      "org": "College of the Holy Cross, Biology & Neuroscience",
+      "description": "Teaching introductory through advanced courses and running an undergraduate-driven research program on brain regeneration in the nudibranch mollusc *Berghia stephanieae*."
+    },
+    {
+      "year": "2021–2025",
+      "role": "Postdoctoral Research Associate / Senior Research Fellow",
+      "org": "University of Massachusetts Amherst",
+      "description": "With Dr. Paul Katz and, in collaboration with Dr. Jeff Lichtman (Harvard), built a volume electron microscopy connectome of the Berghia brain and mapped neurogenic zones across development."
+    },
+    {
+      "year": "2024",
+      "role": "CNS Teaching Fellow",
+      "org": "University of Massachusetts Amherst",
+      "description": "Designed and taught \"Wired Differently: Exploring the Diversity of Brains in the Animal Kingdom.\""
+    },
+    {
+      "year": "2012–2019",
+      "role": "PhD, Neuroscience",
+      "org": "Manipal Academy of Higher Education / National Center for Biological Sciences, India",
+      "description": "Dissertation: comparative study of antennal mechanosensory and motor circuitry in insects, advised by Dr. Sanjay P. Sane."
+    }
+  ],
+  "teaching": {
+    "lede": "Courses across the Biology and Neuroscience curriculum at Holy Cross, from introductory through advanced seminar and course-based research.",
+    "courses": [
+      { "name": "Introduction to Neuroscience (NEUR 110)", "level": "Introductory", "linkLabel": "", "linkUrl": "" },
+      { "name": "Introduction to Cell & Molecular Biology (BIOL 161)", "level": "Introductory", "linkLabel": "", "linkUrl": "" },
+      { "name": "Neurobiology, lecture and lab (BIOL 269 / 270)", "level": "Intermediate", "linkLabel": "", "linkUrl": "" },
+      { "name": "Neurodiversity in the Animal Kingdom (NEUR 399)", "level": "Advanced seminar", "linkLabel": "student website →", "linkUrl": "https://sites.google.com/holycross.edu/diversebrains-classproject/home" },
+      { "name": "CURE – Neurogenomics (NEUR 499)", "level": "Advanced, research-based", "linkLabel": "", "linkUrl": "" }
+    ],
+    "note": "As a course project, students in Neurodiversity in the Animal Kingdom built a public website exploring nervous system diversity across invertebrate phyla: [Diversity of Brains in the Animal Kingdom](https://sites.google.com/holycross.edu/diversebrains-classproject/home)."
+  },
+  "outreach": {
+    "lede": "I try to get the same curiosity that drives the lab out into the community, not just the classroom.",
+    "cards": [
+      {
+        "title": "Community events",
+        "description": "Bringing the animals I study to community events and running species-identification games for visitors of all ages.",
+        "photos": [
+          { "image": "images/outreach-banner.png", "caption": "\"Slugs, Stings, & Things with Wings\" — our booth at a community science fair." },
+          { "image": "images/outreach-table.png", "caption": "Visitors getting a close look at live specimens on the table." }
+        ]
+      },
+      {
+        "title": "Youth science",
+        "description": "Volunteering with the Central Massachusetts Regional Brain Bee, and judging and mentoring at a national children's science fair.",
+        "photos": []
+      }
+    ]
+  },
+  "symposium": {
+    "lede": "Co-organizing \"Lost and Found: How Animals Rebuild Bodies, Brains and Behaviors,\" a symposium at the 2027 Society for Integrative and Comparative Biology (SICB) meeting in Pittsburgh, PA, with Dr. Cheyenne Tait (Marshall University).",
+    "poster": "images/sicb-symposium-poster.png",
+    "note": "Studying regeneration? When you submit an abstract for SICB 2027, consider our complementary session (#3). Questions: [hsant@holycross.edu](mailto:hsant@holycross.edu) or [tait@marshall.edu](mailto:tait@marshall.edu)."
+  },
+  "tools": {
+    "lede": "Tools I use and teach with in both the classroom and the lab — all free, and built to run without a supercomputing cluster.",
+    "items": [
+      { "name": "Neuronify", "url": "https://home.kavli.no/neuronify", "description": "Build and manipulate neural circuits with no coding required" },
+      { "name": "BioImage.IO", "url": "https://bioimage.io/#/models", "description": "Open repository of ready-to-use models for bioimage analysis" },
+      { "name": "Open Brain Institute", "url": "https://www.openbraininstitute.org", "description": "Modules spanning electrophysiology through connectomics" },
+      { "name": "Neurodata Without Borders", "url": "https://nwb.org", "description": "Standardized format and resources for neurophysiology data" },
+      { "name": "Allen Institute Education Resources", "url": "https://alleninstitute.org/education/resources", "description": "Teaching materials built on open connectomics and cell-type data" }
+    ]
+  },
+  "contact": {
+    "email": "hsant@holycross.edu",
+    "officeHtml": "College of the Holy Cross<br>1 College Street, Worcester, MA 01610",
+    "orcidLabel": "0000-0002-8375-1461",
+    "orcidUrl": "https://orcid.org/0000-0002-8375-1461",
+    "linkedinUrl": "https://www.linkedin.com/in/harshadasant/",
+    "scholarUrl": "https://scholar.google.com/citations?hl=en&user=kKRr1KkAAAAJ"
+  }
+}

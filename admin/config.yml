@@ -1,0 +1,155 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "site"
+    label: "Site Content"
+    files:
+      - label: "Homepage & Sections"
+        name: "content"
+        file: "data/content.json"
+        fields:
+          - label: "Navigation"
+            name: "nav"
+            widget: "object"
+            fields:
+              - { label: "Sant Lab site URL", name: "labLinkUrl", widget: "string", hint: "Full URL, e.g. https://santlab.example.com" }
+              - { label: "Sant Lab link text", name: "labLinkLabel", widget: "string" }
+
+          - label: "Hero (top of page)"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow (small caption above your name)", name: "eyebrow", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role / tagline", name: "role", widget: "string" }
+              - { label: "Bio paragraph", name: "hook", widget: "text", hint: "You can use *italics* and **bold**." }
+              - { label: "Photo", name: "photo", widget: "image" }
+              - label: "Links (Scholar, LinkedIn, email, etc.)"
+                name: "links"
+                widget: "list"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string", hint: "Use mailto:you@example.com for an email link" }
+
+          - label: "Background (career timeline)"
+            name: "background"
+            widget: "list"
+            fields:
+              - { label: "Year(s)", name: "year", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Organization", name: "org", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Teaching"
+            name: "teaching"
+            widget: "object"
+            fields:
+              - { label: "Intro text", name: "lede", widget: "text" }
+              - label: "Courses"
+                name: "courses"
+                widget: "list"
+                fields:
+                  - { label: "Course name", name: "name", widget: "string" }
+                  - { label: "Level", name: "level", widget: "string" }
+                  - { label: "Optional link label", name: "linkLabel", widget: "string", required: false }
+                  - { label: "Optional link URL", name: "linkUrl", widget: "string", required: false }
+              - { label: "Note below course list", name: "note", widget: "text", required: false }
+
+          - label: "Public outreach"
+            name: "outreach"
+            widget: "object"
+            fields:
+              - { label: "Intro text", name: "lede", widget: "text" }
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+                  - label: "Photos (optional)"
+                    name: "photos"
+                    widget: "list"
+                    required: false
+                    fields:
+                      - { label: "Image", name: "image", widget: "image" }
+                      - { label: "Caption", name: "caption", widget: "string", required: false }
+
+          - label: "Symposium organizer"
+            name: "symposium"
+            widget: "object"
+            fields:
+              - { label: "Description", name: "lede", widget: "text" }
+              - { label: "Poster image", name: "poster", widget: "image", required: false }
+              - { label: "Note (e.g. call for abstracts)", name: "note", widget: "text", required: false }
+
+          - label: "Open-source tools"
+            name: "tools"
+            widget: "object"
+            fields:
+              - { label: "Intro text", name: "lede", widget: "text" }
+              - label: "Tools"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
+                  - { label: "Description", name: "description", widget: "string" }
+
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Office address", name: "officeHtml", widget: "string", hint: "You can include <br> for a line break" }
+              - { label: "ORCID label", name: "orcidLabel", widget: "string" }
+              - { label: "ORCID URL", name: "orcidUrl", widget: "string" }
+              - { label: "LinkedIn URL", name: "linkedinUrl", widget: "string" }
+              - { label: "Google Scholar URL", name: "scholarUrl", widget: "string" }
+
+  - name: "publications"
+    label: "Publications"
+    files:
+      - label: "Publications List"
+        name: "publications"
+        file: "data/publications.json"
+        fields:
+          - label: "Published"
+            name: "published"
+            widget: "list"
+            fields:
+              - { label: "Citation", name: "citation", widget: "text", hint: "You can use *italics* for species names" }
+              - { label: "Venue", name: "venue", widget: "string", required: false }
+          - label: "In preparation"
+            name: "inPrep"
+            widget: "list"
+            fields:
+              - { label: "Citation", name: "citation", widget: "text" }
+              - { label: "Venue", name: "venue", widget: "string", required: false }
+          - label: "Selected conference abstracts"
+            name: "abstracts"
+            widget: "list"
+            fields:
+              - { label: "Citation", name: "citation", widget: "text" }
+              - { label: "Venue", name: "venue", widget: "string", required: false }
+          - { label: "Note at bottom of section", name: "note", widget: "text" }
+
+  - name: "news"
+    label: "News"
+    files:
+      - label: "News Posts"
+        name: "news"
+        file: "data/news.json"
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            summary: "{{headline}} — {{date}}"
+            fields:
+              - { label: "Headline", name: "headline", widget: "string" }
+              - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "Body (optional)", name: "body", widget: "text", required: false }

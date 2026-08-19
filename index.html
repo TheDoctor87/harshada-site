@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshada Sant, PhD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c2a28;
+    --ink-soft: #4a5a57;
+    --teal: #0f6e56;
+    --teal-dark: #085041;
+    --paper: #fbfaf6;
+    --line: #e2ded2;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper) radial-gradient(circle at top right, rgba(15,110,86,0.05), transparent 55%);
+    background-attachment: fixed;
+    line-height: 1.65;
+  }
+  h1, h2, h3 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+  a { color: var(--teal); text-decoration: none; transition: color 0.15s ease; }
+  a:hover { text-decoration: underline; }
+
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(251, 250, 246, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+  }
+  nav {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav .name {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  nav .links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  nav .links a {
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  nav .links a:hover { color: var(--teal); text-decoration: none; }
+  nav .lab-link {
+    border: 1px solid var(--teal);
+    color: var(--teal-dark) !important;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px !important;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  nav .lab-link:hover { background: var(--teal); color: #fff !important; }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+  .hero .hero-text { flex: 1; min-width: 280px; }
+  .hero .photo {
+    width: 148px;
+    height: 148px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 22px rgba(28,42,40,0.1);
+    flex-shrink: 0;
+  }
+  .hero .eyebrow {
+    color: var(--teal-dark);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin-bottom: 10px; }
+  .hero .role { font-size: 18px; color: var(--ink-soft); margin-bottom: 22px; }
+  .hero .hook {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 640px;
+  }
+  .hero .links-row { margin-top: 26px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  section h2 { font-size: 26px; margin-bottom: 24px; position: relative; padding-left: 18px; }
+  section h2::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: var(--teal); border-radius: 2px; }
+  section .lede { color: var(--ink-soft); max-width: 680px; margin-bottom: 28px; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: flex;
+    gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .timeline li:first-child { border-top: none; }
+  .timeline .yr { flex-shrink: 0; width: 100px; font-size: 13.5px; color: var(--teal-dark); font-weight: 600; padding-top: 2px; }
+  .timeline .body-t .role-t { font-size: 15px; font-weight: 600; }
+  .timeline .body-t .org-t { font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
+  .timeline .body-t .desc-t { font-size: 14px; color: var(--ink-soft); margin-top: 6px; line-height: 1.6; }
+
+  .course-list { list-style: none; margin: 0; padding: 0; }
+  .course-list li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .course-list li:first-child { border-top: none; }
+  .course-list .level { color: var(--ink-soft); font-size: 13.5px; white-space: nowrap; }
+
+  .outreach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .outreach-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 3px rgba(28,42,40,0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .outreach-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(28,42,40,0.09); }
+  .outreach-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+  .outreach-card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+  .outreach-photos { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .outreach-photos figure { margin: 0; flex: 1; min-width: 140px; }
+  .outreach-photos img { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--line); object-fit: cover; height: 140px; box-shadow: 0 4px 12px rgba(28,42,40,0.07); }
+  .outreach-photos figcaption { font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; font-style: italic; }
+
+  .poster-wrap { max-width: 380px; }
+  .poster-wrap img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(28,42,40,0.1); }
+  .poster-note { margin-top: 12px; font-size: 14px; color: var(--ink-soft); }
+
+  .tools-list { list-style: none; margin: 0; padding: 0; }
+  .tools-list li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .tools-list li:first-child { border-top: none; }
+  .tools-list .desc { color: var(--ink-soft); font-size: 13.5px; }
+
+  .pub-list, .news-list { list-style: none; margin: 0; padding: 0; }
+  .pub-list li, .news-list li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .pub-list li:first-child, .news-list li:first-child { border-top: none; }
+  .pub-list .venue, .news-list .venue { color: var(--ink-soft); font-size: 13.5px; margin-top: 3px; margin-bottom: 3px; }
+  .pub-note { margin-top: 20px; font-size: 14px; color: var(--ink-soft); }
+  .pub-subhead { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--teal-dark); font-weight: 600; margin: 26px 0 4px; }
+  .pub-subhead:first-child { margin-top: 0; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .contact-item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(28,42,40,0.04); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .contact-item:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(28,42,40,0.09); }
+  .contact-item .k { font-size: 12.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .contact-item .v { font-size: 14.5px; }
+
+  footer { text-align: center; padding: 32px 24px; font-size: 13px; color: var(--ink-soft); border-top: 1px solid var(--line); }
+
+  /* game */
+  .game-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(28,42,40,0.05);
+  }
+  .hm-clue {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-style: italic;
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 20px;
+  }
+  .hm-lives { display: flex; gap: 6px; justify-content: center; margin-bottom: 18px; }
+  .hm-life { width: 14px; height: 14px; border-radius: 50%; background: var(--teal); transition: background 0.2s ease, transform 0.2s ease; }
+  .hm-life.used { background: var(--line); transform: scale(0.75); }
+  .hm-word { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .hm-letter {
+    width: 32px; height: 44px;
+    display: flex; align-items: flex-end; justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 21px;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    border-bottom: 3px solid var(--ink-soft);
+    padding-bottom: 4px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .hm-letter.revealed { border-color: var(--teal); }
+  .hm-message { text-align: center; min-height: 40px; font-size: 14.5px; color: var(--teal-dark); font-weight: 500; margin-bottom: 14px; line-height: 1.5; }
+  .hm-message .sci { font-style: italic; font-weight: 400; color: var(--ink-soft); }
+  .hm-keyboard { display: flex; flex-direction: column; gap: 7px; align-items: center; margin-bottom: 18px; }
+  .kb-row { display: flex; gap: 5px; }
+  .kb-key {
+    min-width: 30px; height: 42px;
+    padding: 0 8px;
+    border-radius: 5px;
+    border: none;
+    background: #e9e5d8;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .kb-key:hover { background: #ddd8c6; }
+  .kb-key.correct { background: var(--teal); color: #fff; }
+  .kb-key.absent { background: #948d7c; color: #fff; }
+  .kb-key:disabled { cursor: default; }
+  .game-status { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--ink-soft); }
+  .game-status button {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--teal-dark);
+    background: transparent;
+    border: 1px solid var(--teal);
+    border-radius: 20px;
+    padding: 6px 14px;
+    cursor: pointer;
+  }
+  .game-status button:hover { background: #e1f5ee; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 30px; }
+    .hero .hook { font-size: 17px; }
+    .outreach-grid { grid-template-columns: 1fr; }
+    .hm-letter { width: 24px; height: 36px; font-size: 16px; }
+    .hm-word { gap: 5px; }
+    .kb-key { min-width: 22px; height: 36px; font-size: 10.5px; padding: 0 4px; }
+  }
+
+  @media (max-width: 700px) {
+    .hero { flex-direction: column; align-items: center; text-align: center; }
+    .hero .photo { order: -1; margin-bottom: 18px; }
+    .hero .hook { max-width: 100%; }
+    .hero .links-row { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="name" id="nav-name">Harshada Sant, PhD</div>
+    <div class="links">
+      <a href="#background">Background</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#outreach">Outreach</a>
+      <a href="#symposium">Symposium</a>
+      <a href="#tools">Tools</a>
+      <a href="#publications">Publications</a>
+      <a href="#news">News</a>
+      <a href="#game">Play</a>
+      <a href="#" id="nav-lab-link" class="lab-link">Sant Lab &rarr;</a>
+    </div>
+  </nav>
+</header>
+
+<div class="hero wrap">
+  <div class="hero-text">
+    <div class="eyebrow" id="hero-eyebrow"></div>
+    <h1 id="hero-name"></h1>
+    <div class="role" id="hero-role"></div>
+    <p class="hook" id="hero-hook"></p>
+    <div class="links-row" id="hero-links"></div>
+  </div>
+  <img class="photo" id="hero-photo" src="" alt="">
+</div>
+
+<section id="background" class="wrap">
+  <h2>Background</h2>
+  <ul class="timeline" id="background-list"></ul>
+</section>
+
+<section id="teaching" class="wrap">
+  <h2>Teaching</h2>
+  <p class="lede" id="teaching-lede"></p>
+  <ul class="course-list" id="course-list"></ul>
+  <p class="pub-note" id="teaching-note"></p>
+</section>
+
+<section id="outreach" class="wrap">
+  <h2>Public outreach</h2>
+  <p class="lede" id="outreach-lede"></p>
+  <div class="outreach-grid" id="outreach-grid"></div>
+</section>
+
+<section id="symposium" class="wrap">
+  <h2>Symposium organizer</h2>
+  <p class="lede" id="symposium-lede"></p>
+  <div class="poster-wrap" id="symposium-poster"></div>
+  <p class="poster-note" id="symposium-note"></p>
+</section>
+
+<section id="tools" class="wrap">
+  <h2>Open-source tools</h2>
+  <p class="lede" id="tools-lede"></p>
+  <ul class="tools-list" id="tools-list"></ul>
+</section>
+
+<section id="publications" class="wrap">
+  <h2>Publications</h2>
+  <div id="pub-groups"></div>
+  <p class="pub-note" id="pub-note"></p>
+</section>
+
+<section id="news" class="wrap">
+  <h2>News</h2>
+  <ul class="news-list" id="news-list"></ul>
+  <p class="pub-note" id="news-empty" style="display:none;">No news posted yet &mdash; check back soon.</p>
+</section>
+
+<section id="game" class="wrap">
+  <h2>Invertebrate ID</h2>
+  <p class="lede">A species-ID guessing game &mdash; figure out the Massachusetts invertebrate one letter at a time, from tidepool to backyard. You get 6 wrong guesses. Every round comes with a clue.</p>
+  <div class="game-wrap">
+    <div class="hm-clue" id="hm-clue"></div>
+    <div class="hm-lives" id="hm-lives"></div>
+    <div class="hm-word" id="hm-word"></div>
+    <div class="hm-message" id="hm-message"></div>
+    <div class="hm-keyboard" id="hm-keyboard"></div>
+    <div class="game-status">
+      <span id="hm-tries">6 guesses left</span>
+      <button id="hm-reset">New word</button>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <h2>Contact</h2>
+  <div class="contact-grid" id="contact-grid"></div>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script>
+(function () {
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s || '';
+    return d.innerHTML;
+  }
+  function md(s) {
+    if (!s) return '';
+    return (window.marked && marked.parseInline) ? marked.parseInline(s) : esc(s);
+  }
+
+  function renderNav(nav, heroName) {
+    document.getElementById('nav-name').textContent = heroName;
+    var labLink = document.getElementById('nav-lab-link');
+    labLink.href = nav.labLinkUrl;
+    labLink.textContent = nav.labLinkLabel;
+  }
+
+  function renderHero(h) {
+    document.getElementById('hero-eyebrow').textContent = h.eyebrow;
+    document.getElementById('hero-name').textContent = h.name;
+    document.getElementById('hero-role').textContent = h.role;
+    document.getElementById('hero-hook').innerHTML = md(h.hook);
+    var linksRow = document.getElementById('hero-links');
+    linksRow.innerHTML = '';
+    (h.links || []).forEach(function (l) {
+      var a = document.createElement('a');
+      a.href = l.url;
+      if (l.url.indexOf('mailto:') !== 0) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.textContent = l.label;
+      linksRow.appendChild(a);
+    });
+    var photo = document.getElementById('hero-photo');
+    photo.src = h.photo;
+    photo.alt = h.name;
+    document.title = h.name;
+  }
+
+  function renderBackground(list) {
+    var ul = document.getElementById('background-list');
+    ul.innerHTML = '';
+    (list || []).forEach(function (item) {
+      var li = document.createElement('li');
+      li.innerHTML = '<div class="yr">' + esc(item.year) + '</div><div class="body-t"><div class="role-t">' + esc(item.role) + '</div><div class="org-t">' + esc(item.org) + '</div><div class="desc-t">' + md(item.description) + '</div></div>';
+      ul.appendChild(li);
+    });
+  }
+
+  function renderTeaching(t) {
+    document.getElementById('teaching-lede').innerHTML = md(t.lede);
+    var ul = document.getElementById('course-list');
+    ul.innerHTML = '';
+    (t.courses || []).forEach(function (c) {
+      var li = document.createElement('li');
+      var nameHtml = esc(c.name) + (c.linkUrl ? ' &mdash; <a href="' + esc(c.linkUrl) + '" target="_blank" rel="noopener">' + esc(c.linkLabel || 'link') + '</a>' : '');
+      li.innerHTML = '<span>' + nameHtml + '</span><span class="level">' + esc(c.level) + '</span>';
+      ul.appendChild(li);
+    });
+    document.getElementById('teaching-note').innerHTML = md(t.note);
+  }
+
+  function renderOutreach(o) {
+    document.getElementById('outreach-lede').innerHTML = md(o.lede);
+    var grid = document.getElementById('outreach-grid');
+    grid.innerHTML = '';
+    (o.cards || []).forEach(function (card) {
+      var div = document.createElement('div');
+      div.className = 'outreach-card';
+      var html = '<h3>' + esc(card.title) + '</h3><p>' + md(card.description) + '</p>';
+      if (card.photos && card.photos.length) {
+        html += '<div class="outreach-photos">' + card.photos.map(function (p) {
+          return '<figure><img src="' + esc(p.image) + '" alt="' + esc(p.caption || '') + '"><figcaption>' + md(p.caption || '') + '</figcaption></figure>';
+        }).join('') + '</div>';
+      }
+      div.innerHTML = html;
+      grid.appendChild(div);
+    });
+  }
+
+  function renderSymposium(s) {
+    document.getElementById('symposium-lede').innerHTML = md(s.lede);
+    document.getElementById('symposium-poster').innerHTML = s.poster ? '<img src="' + esc(s.poster) + '" alt="Symposium poster">' : '';
+    document.getElementById('symposium-note').innerHTML = md(s.note);
+  }
+
+  function renderTools(t) {
+    document.getElementById('tools-lede').innerHTML = md(t.lede);
+    var ul = document.getElementById('tools-list');
+    ul.innerHTML = '';
+    (t.items || []).forEach(function (item) {
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.name) + '</a><span class="desc">' + esc(item.description) + '</span>';
+      ul.appendChild(li);
+    });
+  }
+
+  function renderPubGroup(container, title, items) {
+    if (!items || !items.length) return;
+    var subhead = document.createElement('div');
+    subhead.className = 'pub-subhead';
+    subhead.textContent = title;
+    container.appendChild(subhead);
+    var ul = document.createElement('ul');
+    ul.className = 'pub-list';
+    items.forEach(function (it) {
+      var li = document.createElement('li');
+      li.innerHTML = md(it.citation) + (it.venue ? '<div class="venue">' + md(it.venue) + '</div>' : '');
+      ul.appendChild(li);
+    });
+    container.appendChild(ul);
+  }
+
+  function renderPublications(p) {
+    var container = document.getElementById('pub-groups');
+    container.innerHTML = '';
+    renderPubGroup(container, 'Published', p.published);
+    renderPubGroup(container, 'In preparation', p.inPrep);
+    renderPubGroup(container, 'Selected conference abstracts', p.abstracts);
+    document.getElementById('pub-note').innerHTML = md(p.note);
+  }
+
+  function renderNews(list) {
+    var ul = document.getElementById('news-list');
+    var empty = document.getElementById('news-empty');
+    ul.innerHTML = '';
+    if (!list || !list.length) {
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    list.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).forEach(function (n) {
+      var li = document.createElement('li');
+      var dateStr = '';
+      if (n.date) {
+        var d = new Date(n.date + 'T00:00:00');
+        if (!isNaN(d.getTime())) dateStr = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      }
+      li.innerHTML = (dateStr ? '<div class="venue">' + esc(dateStr) + '</div>' : '') + '<strong>' + esc(n.headline) + '</strong>' + (n.body ? '<div style="margin-top:6px;">' + md(n.body) + '</div>' : '');
+      ul.appendChild(li);
+    });
+  }
+
+  function renderContact(c) {
+    var grid = document.getElementById('contact-grid');
+    grid.innerHTML =
+      '<div class="contact-item"><div class="k">Email</div><div class="v"><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></div></div>' +
+      '<div class="contact-item"><div class="k">Office</div><div class="v">' + (c.officeHtml || '') + '</div></div>' +
+      '<div class="contact-item"><div class="k">ORCID</div><div class="v"><a href="' + esc(c.orcidUrl) + '" target="_blank" rel="noopener">' + esc(c.orcidLabel) + '</a></div></div>' +
+      '<div class="contact-item"><div class="k">Elsewhere</div><div class="v"><a href="' + esc(c.linkedinUrl) + '" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="' + esc(c.scholarUrl) + '" target="_blank" rel="noopener">Google Scholar</a></div></div>';
+  }
+
+  function renderFooter(nav, heroName) {
+    document.getElementById('site-footer').innerHTML = '&copy; 2026 ' + esc(heroName) + ' &middot; <a href="' + esc(nav.labLinkUrl) + '">Visit the Sant Lab site</a>';
+  }
+
+  Promise.all([
+    fetch('data/content.json').then(function (r) { return r.json(); }),
+    fetch('data/publications.json').then(function (r) { return r.json(); }),
+    fetch('data/news.json').then(function (r) { return r.json(); })
+  ]).then(function (results) {
+    var content = results[0], pubs = results[1], news = results[2];
+    renderNav(content.nav, content.hero.name);
+    renderHero(content.hero);
+    renderBackground(content.background);
+    renderTeaching(content.teaching);
+    renderOutreach(content.outreach);
+    renderSymposium(content.symposium);
+    renderTools(content.tools);
+    renderPublications(pubs);
+    renderNews(news.posts);
+    renderContact(content.contact);
+    renderFooter(content.nav, content.hero.name);
+  }).catch(function (err) {
+    console.error('Failed to load site content:', err);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var WORDS = [
+    { word: 'LOBSTER', common: 'American lobster', sci: 'Homarus americanus', clue: "This crustacean's claws help it crush prey along the ocean floor." },
+    { word: 'MANTIS', common: 'Chinese mantis', sci: 'Tenodera sinensis', clue: 'This insect folds its spiked front legs as if in prayer, then strikes.' },
+    { word: 'LADYBUG', common: 'Seven-spotted ladybug', sci: 'Coccinella septempunctata', clue: 'Gardeners welcome this red, spotted beetle for its appetite for aphids.' },
+    { word: 'OCTOPUS', common: 'Common octopus', sci: 'Octopus vulgaris', clue: 'Eight arms, three hearts, and blue blood.' },
+    { word: 'SEASTAR', common: 'Forbes sea star', sci: 'Asterias forbesi', clue: 'Also called a starfish, it can regrow a lost arm.' },
+    { word: 'SQUID', common: 'Longfin squid', sci: 'Doryteuthis pealeii', clue: 'This fast-swimming cephalopod squirts ink to escape predators.' },
+    { word: 'MOONSNAIL', common: 'Northern moon snail', sci: 'Euspira heros', clue: 'This marine snail drills a tidy hole through the shells of its prey.' },
+    { word: 'NUDIBRANCH', common: 'Nudibranch', sci: 'Berghia stephanieae', clue: 'A shell-less sea slug that can regrow lost neural tissue &mdash; the animal our lab studies.' },
+    { word: 'GREENCRAB', common: 'Green crab', sci: 'Carcinus maenas', clue: 'An invasive shore crab that can reshape a whole tidepool ecosystem.' },
+    { word: 'MONARCH', common: 'Monarch butterfly', sci: 'Danaus plexippus', clue: 'Famous for a multi-generational migration to Mexico each fall.' },
+    { word: 'SWALLOWTAIL', common: 'Eastern tiger swallowtail', sci: 'Papilio glaucus', clue: 'A large yellow-and-black butterfly named for the shape of its hindwings.' },
+    { word: 'HORSESHOECRAB', common: 'Atlantic horseshoe crab', sci: 'Limulus polyphemus', clue: 'This ancient animal has blue, copper-based blood and predates the dinosaurs.' }
+  ];
+
+  var MAX_WRONG = 6;
+  var KB_ROWS = [
+    ['Q','W','E','R','T','Y','U','I','O','P'],
+    ['A','S','D','F','G','H','J','K','L'],
+    ['Z','X','C','V','B','N','M']
+  ];
+
+  var clueEl = document.getElementById('hm-clue');
+  var livesEl = document.getElementById('hm-lives');
+  var wordEl = document.getElementById('hm-word');
+  var messageEl = document.getElementById('hm-message');
+  var keyboardEl = document.getElementById('hm-keyboard');
+  var triesEl = document.getElementById('hm-tries');
+  var resetBtn = document.getElementById('hm-reset');
+
+  var target, guessed, wrongCount, gameOver, letterEls, keyEls, lifeEls;
+
+  function buildLives() {
+    livesEl.innerHTML = '';
+    lifeEls = [];
+    for (var i = 0; i < MAX_WRONG; i++) {
+      var dot = document.createElement('div');
+      dot.className = 'hm-life';
+      livesEl.appendChild(dot);
+      lifeEls.push(dot);
+    }
+  }
+
+  function buildWord() {
+    wordEl.innerHTML = '';
+    letterEls = [];
+    for (var i = 0; i < target.word.length; i++) {
+      var el = document.createElement('div');
+      el.className = 'hm-letter';
+      wordEl.appendChild(el);
+      letterEls.push(el);
+    }
+  }
+
+  function buildKeyboard() {
+    keyboardEl.innerHTML = '';
+    keyEls = {};
+    KB_ROWS.forEach(function (rowKeys) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'kb-row';
+      rowKeys.forEach(function (k) {
+        var btn = document.createElement('button');
+        btn.className = 'kb-key';
+        btn.textContent = k;
+        btn.addEventListener('click', function () { handleKey(k); });
+        rowEl.appendChild(btn);
+        keyEls[k] = btn;
+      });
+      keyboardEl.appendChild(rowEl);
+    });
+  }
+
+  function showMessage(html) {
+    messageEl.innerHTML = html || '';
+  }
+
+  function handleKey(k) {
+    if (gameOver || guessed[k] || !keyEls[k]) return;
+    guessed[k] = true;
+    var btn = keyEls[k];
+    btn.disabled = true;
+    if (target.word.indexOf(k) !== -1) {
+      btn.classList.add('correct');
+      for (var i = 0; i < target.word.length; i++) {
+        if (target.word[i] === k) {
+          letterEls[i].textContent = k;
+          letterEls[i].classList.add('revealed');
+        }
+      }
+      var allRevealed = letterEls.every(function (el) { return el.textContent; });
+      if (allRevealed) {
+        gameOver = true;
+        showMessage('Got it! <strong>' + target.common + '</strong> &mdash; <span class="sci">' + target.sci + '</span>');
+      }
+    } else {
+      btn.classList.add('absent');
+      wrongCount++;
+      lifeEls[wrongCount - 1].classList.add('used');
+      triesEl.textContent = (MAX_WRONG - wrongCount) + ' guesses left';
+      if (wrongCount === MAX_WRONG) {
+        gameOver = true;
+        for (var i = 0; i < target.word.length; i++) {
+          letterEls[i].textContent = target.word[i];
+        }
+        showMessage('The word was <strong>' + target.word + '</strong> (' + target.common + ') &mdash; <span class="sci">' + target.sci + '</span>');
+      }
+    }
+  }
+
+  function build() {
+    target = WORDS[Math.floor(Math.random() * WORDS.length)];
+    guessed = {};
+    wrongCount = 0;
+    gameOver = false;
+    clueEl.textContent = target.clue.replace(/&mdash;/g, '—');
+    triesEl.textContent = MAX_WRONG + ' guesses left';
+    showMessage('');
+    buildLives();
+    buildWord();
+    buildKeyboard();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (/^[a-zA-Z]$/.test(e.key)) handleKey(e.key.toUpperCase());
+  });
+
+  resetBtn.addEventListener('click', build);
+  build();
+})();
+</script>
+
+</body>
+</html>

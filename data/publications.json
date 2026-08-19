@@ -1,0 +1,57 @@
+{
+  "published": [
+    {
+      "citation": "Drescher B, Sant HH, Schalek RL, Lichtman JW, Katz PS (2024). Sample preparation methods for volume electron microscopy in mollusc *Berghia stephanieae*.",
+      "venue": "bioRxiv · doi:10.1101/2024.02.25.581936"
+    },
+    {
+      "citation": "Sant HH & Sane SP (2018). The mechanosensory-motor apparatus of antennae in the Oleander hawk moth (*Daphnis nerii*, Lepidoptera).",
+      "venue": "Journal of Comparative Neurology, 526(14), 2215–2230"
+    },
+    {
+      "citation": "Sant HH & Sane SP (2019). A comparative study of antennal mechanosensors in insects.",
+      "venue": "In: Indian Insects, Diversity and Science, Ch. 19, pp. 389–399. CRC Press"
+    }
+  ],
+  "inPrep": [
+    {
+      "citation": "Sant HH, Cook AM, Castonguay S, Wu Y, Schalek R, Lichtman JW, Katz PS. A high-resolution vEM dataset of the rhinophore ganglion of the nudibranch mollusc, *Berghia stephanieae*.",
+      "venue": ""
+    },
+    {
+      "citation": "Grado M*, Pérez-Moreno JL, Sant HH. A reproducible computational protocol for neural gene family characterization in non-model organisms: a neurogenomics case study in *Berghia stephanieae*.",
+      "venue": ""
+    },
+    {
+      "citation": "Sant HH, Barros-Zulaica N. Learning neuroscience using the Open Brain Institute platform.",
+      "venue": "To be published in Journal of Undergraduate Neuroscience Education"
+    },
+    {
+      "citation": "Sant HH, Kumar G, Sane SP. Insights into evolution of antennal positioning response in insects.",
+      "venue": ""
+    },
+    {
+      "citation": "Sant HH, Srinivasan M, Sane SP. A comparative study of Johnston's organs in insects.",
+      "venue": ""
+    }
+  ],
+  "abstracts": [
+    {
+      "citation": "Sant HH, Cook AM*, Salloum Z*, Verdieu G*, Wu Y, Schalek R, Lichtman JW, Katz PS (2024). Identification of glial cell types in the mollusc *Berghia stephanieae* using gene expression and volume electron microscopy.",
+      "venue": "Society for Neuroscience, Chicago, IL"
+    },
+    {
+      "citation": "Sant HH, Cook AM*, DeAmicis SJ*, Salloum Z*, Verdieu G*, Wu Y, Schalek R, Lichtman JW, Katz PS (2024). 3D EM reconstructions of neurons in the nudibranch, *Berghia*, reveal novel ultrastructural features.",
+      "venue": "Society for Neuroscience, Chicago, IL"
+    },
+    {
+      "citation": "Sant HH, Dhiman K*, Glover AM*, DeAmicis SJ, Drescher BD, Wu Y, Schalek R, Lichtman JW, Katz PS (2024). 3D EM reconstructions of neurons in the nudibranch, *Berghia*, reveal novel ultrastructural features.",
+      "venue": "Society for Integrative and Comparative Biology, Seattle, WA"
+    },
+    {
+      "citation": "Sant HH, Bock AK*, Lyons DC, Katz PS (2022). Developmental time series and identification of neurogenic zones in the nudibranch mollusc *Berghia stephanieae*.",
+      "venue": "Gordon Research Conference: Neural Development, Newport, RI"
+    }
+  ],
+  "note": "\\* denotes undergraduate mentee. Full record on [Google Scholar](https://scholar.google.com/citations?hl=en&user=kKRr1KkAAAAJ)."
+}
